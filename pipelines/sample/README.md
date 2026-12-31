@@ -1,0 +1,1 @@
+First five paired lines from [SECOM](https://doi.org/10.24432/C54305), McCann & Johnston (2008), UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The runner fetches the full source.
