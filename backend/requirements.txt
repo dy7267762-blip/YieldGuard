@@ -1,0 +1,11 @@
+fastapi==0.121.3
+uvicorn==0.38.0
+psycopg[binary]==3.2.13
+PyJWT==2.10.1
+python-multipart==0.0.22
+httpx==0.28.1
+pwdlib[argon2]==0.3.0
+pytest==8.4.2
+pytest-cov==7.0.0
+ruff==0.14.6
+langchain-core==1.2.5
