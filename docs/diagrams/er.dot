@@ -1,0 +1,5 @@
+digraph G { graph[bgcolor=white,pad=.12,ranksep=.27,nodesep=.24,fontname="Helvetica"];node[shape=box,style="filled,rounded",margin=".18,.12",fontname="Helvetica",fontsize=15,color="#98b4cc",fillcolor="#edf4fa",fontcolor="#102846"]; edge[color="#23768a",arrowsize=.72,fontsize=12,fontname="Helvetica",fontcolor="#155873"];rankdir=LR;
+users->investigations[label="1 to many"]; users->audit_log[label="1 to many"];
+investigations->reports[label="1 to 0 or 1"];investigations->audit_log[label="1 to many"];investigations->agent_runs[label="1 to many"];
+sensor_profile->feature_rankings[label="1 to 0 or 1"]; feature_rankings->investigations[style=dashed,label="snapshot"];
+lots->daily_yield[style=dashed,label="aggregate"];document_chunks->agent_runs[style=dashed,label="retrieval"];quality_checks->sensor_profile[style=dashed,label="profiling"];}

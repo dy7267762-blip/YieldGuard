@@ -1,0 +1,18 @@
+{
+  "loginToDataMs": {
+    "engineer": 244,
+    "manager": 260
+  },
+  "errors": [],
+  "checks": [
+    "desktop",
+    "mobile",
+    "ranking search",
+    "draft",
+    "chat",
+    "edit",
+    "submit",
+    "manager approval",
+    "audit"
+  ]
+}

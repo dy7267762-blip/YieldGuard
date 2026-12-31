@@ -1,0 +1,27 @@
+{
+  "name": "yieldguard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.6",
+    "recharts": "^3.5.0",
+    "lucide-react": "^0.555.0",
+    "@fontsource-variable/inter": "^5.2.8"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^7.2.4",
+    "eslint": "^9",
+    "typescript-eslint": "^8.48.0",
+    "prettier": "^3.7.0"
+  }
+}

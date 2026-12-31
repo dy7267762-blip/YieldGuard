@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/**
+!ai/
+!ai/**
+!pipelines/
+!pipelines/**
+!tests/
+!tests/**
+!pyproject.toml
+**/__pycache__/
+**/.env*
+!infra/database/init.sql
