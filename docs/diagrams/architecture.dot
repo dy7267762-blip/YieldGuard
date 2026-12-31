@@ -1,0 +1,13 @@
+digraph G { graph[bgcolor=white,pad=.12,ranksep=.27,nodesep=.24,fontname="Helvetica"];node[shape=box,style="filled,rounded",margin=".18,.12",fontname="Helvetica",fontsize=15,color="#98b4cc",fillcolor="#edf4fa",fontcolor="#102846"]; edge[color="#23768a",arrowsize=.72,fontsize=12,fontname="Helvetica",fontcolor="#155873"];rankdir=TB;
+web[label="React + Vite    /    Engineer and manager",fillcolor="#112e50",fontcolor=white];
+api[label="FastAPI    /    JWT, validation, role checks and audit"];
+db[label="PostgreSQL + pgvector\nGold results, cases and vectors"];
+ai[label="LangChain tools + retrieval\nOllama on host"];
+etl[label="pandas + Parquet\nBronze → Silver → Gold"];
+web -> api[label="  HTTPS / JSON",dir=both];
+api -> db[label="  SQL",dir=both];
+api -> ai[label="  Chat and draft",dir=both];
+etl -> db[label="  Publish"];
+{rank=same;etl;db;ai;}
+ci[label="GitHub Actions    /    lint, tests and images         •         Docker Compose    /    local deployment",fillcolor="#e3f5ef"];
+db->ci[style=invis];}

@@ -1,0 +1,5 @@
+digraph G { graph[bgcolor=white,pad=.12,ranksep=.27,nodesep=.24,fontname="Helvetica"];node[shape=box,style="filled,rounded",margin=".18,.12",fontname="Helvetica",fontsize=15,color="#98b4cc",fillcolor="#edf4fa",fontcolor="#102846"]; edge[color="#23768a",arrowsize=.72,fontsize=12,fontname="Helvetica",fontcolor="#155873"];rankdir=LR;
+browser[label="Browser\nlocalhost:8443"]; subgraph cluster_compose{label="Docker Compose · private network";fontcolor="#143052";color="#91a7bf";style=rounded;
+web[label="Nginx :443"];api[label="FastAPI :8000"];db[label="PostgreSQL\npgdata volume"];pipe[label="Python runner\n./data"];
+web->api[label="/api/"];api->db;pipe->db;}
+browser->web[label="TLS"];api->ollama;ollama[label="Host Ollama\n:11434"];}
