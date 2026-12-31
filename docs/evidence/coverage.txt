@@ -2,8 +2,8 @@ Name                        Stmts   Miss  Cover   Missing
 ---------------------------------------------------------
 backend/analytics.py           48      0   100%
 backend/auth.py                65      3    95%   19, 52, 83
-backend/investigations.py     129      3    98%   73, 212-213
+backend/investigations.py     129      3    98%   73, 218-219
 backend/main.py                37      3    92%   37-39
 ---------------------------------------------------------
 TOTAL                         279      9    97%
-5 passed, 1 warning in 1.92s
+5 passed, 1 warning in 1.87s

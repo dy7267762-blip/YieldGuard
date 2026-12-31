@@ -22,6 +22,7 @@ def api(monkeypatch):
             conn.execute(Path("infra/database/init.sql").read_text())
             conn.execute("INSERT INTO sensor_profile VALUES ('S060',1,false,3,'')")
             conn.execute("INSERT INTO feature_rankings VALUES ('S060',1,.6,2,8,1456,104)")
+            conn.execute("INSERT INTO daily_yield VALUES ('2008-07-19',10,9)")
             monkeypatch.setenv("PGOPTIONS", f"-c search_path={schema},public")
             with TestClient(app) as c:
                 yield c
@@ -63,6 +64,9 @@ def test_auth_and_data(api):
 
 
 def test_review_cycle(api, monkeypatch):
+    monkeypatch.setattr(
+        agent, "ollama", lambda *a, **kw: {"response": "Can we verify S060 independently?"}
+    )
     monkeypatch.setattr(agent, "choose", lambda prompt, choices, **kwargs: choices[0])
     monkeypatch.setattr(
         agent, "retrieve", lambda *args: [dict(id="FMEA", content="Confirm calibration.")]
@@ -73,6 +77,7 @@ def test_review_cycle(api, monkeypatch):
     assert api.post(report + "/submit").status_code == 409
     draft = api.post(report + "/draft").json()
     assert len(draft["sections"]) == 8 and draft["sources"]
+    assert "1 of 10 lots failed" in draft["sections"]["D2"]
     assert api.post(report + "/draft").status_code == 409
     assert api.post(report + "/submit").status_code == 200
     assert api.post(report + "/approve").status_code == 403

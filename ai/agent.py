@@ -3,35 +3,57 @@
 import time
 from langchain_core.tools import StructuredTool
 from psycopg.types.json import Jsonb
-from ai.retrieval import choose, retrieve, chunks
+from ai.retrieval import choose, retrieve, chunks, ollama, MODEL
 
 MAX_STEPS = 5
 TIMEOUT = 120
-DISCIPLINES = (
-    "Team",
-    "Problem",
-    "Containment",
-    "Root cause",
-    "Corrective action",
-    "Verification",
-    "Prevention",
-    "Closure",
-)
 
 
-def compose(case, top, comparison, guidance):
+def verification_question(signal, guidance, timeout):
+    """Allow generative text only as a question for the engineer to verify."""
+    prompt = f"""Use only this risk control: {guidance}.
+Write one short question asking how to verify the measurement of sensor {signal}.
+Use the exact sensor ID. Do not invent equipment names, thresholds or results."""
+    question = ollama(
+        "generate",
+        model=MODEL,
+        prompt=prompt,
+        stream=False,
+        timeout=timeout,
+        options={"temperature": 0, "num_predict": 60},
+    )["response"].strip()
+    if (
+        question.endswith("?")
+        and signal in question
+        and len(question) < 240
+        and not any(c.isdigit() for c in question.replace(signal, ""))
+    ):
+        return question
+    return f"How can an independent reading verify {signal}?"
+
+
+def compose(case, top, comparison, guidance, question):
     reading = case["evidence"]
     signal = case["sensor"]
     policy = {i.split(" · ")[1].split()[0]: body for i, cat, body in chunks() if cat == "8D"}
     leaders = ", ".join(item["sensor"] for item in top)
+    scope = reading.get("scope", {})
+    context = (
+        (
+            f"From {scope['first']} to {scope['last']}, {scope['failed']} of "
+            f"{scope['lots']} lots failed. "
+        )
+        if scope.get("lots")
+        else ""
+    )
     findings = [
         "Proposed owner: process engineering. Team names need confirmation.",
-        f"{case['title']}. Investigate {signal}, rank {reading['rank']} of the eligible signals. "
+        f"{case['title']}. {context}Investigate {signal}, rank {reading['rank']} of the eligible signals. "
         f"Top signals: {leaders}. Observed pass and failure means: {comparison['pass_mean']:.5g} "
         f"(n={comparison['pass_n']}) and {comparison['fail_mean']:.5g} (n={comparison['fail_n']}).",
         "Proposed hold only. Identify affected lot IDs before taking action.",
         f"{signal} has a standardized difference of {reading['score']:.3f}. "
-        "This association needs physical verification. " + guidance["content"],
+        "This association needs physical verification. " + guidance["content"] + " " + question,
         "No cause has been verified. Propose an independent measurement check before selecting changes.",
         "Trial results are pending. No improvement has been established.",
         f"Consider a review of the control plan for {signal} after verification.",
@@ -46,7 +68,10 @@ def draft(db, case, trace):
     result = {}
 
     def get_feature_ranking(top_n: int) -> list:
-        """Read the strongest signals in the published dataset."""
+        """Read the strongest signals in the investigation snapshot."""
+        if "leaders" in case["evidence"]:
+            return case["evidence"]["leaders"][:top_n]
+        # Older investigations only captured their selected sensor.
         return db.execute(
             "SELECT sensor,score FROM feature_rankings ORDER BY rank LIMIT %s", (top_n,)
         ).fetchall()
@@ -83,7 +108,7 @@ def draft(db, case, trace):
         "get_feature_ranking": {"top_n": 3},
         "compare_distributions": {"feature": sensor},
         "search_procedure": {
-            "query": f"Measurement drift, calibration and risk controls for {sensor}"
+            "query": f"{case['title']} — measurement risks and controls for {sensor}"
         },
     }
     for step in range(MAX_STEPS):
@@ -92,11 +117,15 @@ def draft(db, case, trace):
             raise TimeoutError
         candidates = [name for name in inputs if name not in result]
         if not candidates:
+            question = verification_question(
+                sensor, result["search_procedure"]["content"], min(25, remaining)
+            )
             sections = compose(
                 case,
                 result["get_feature_ranking"],
                 result["compare_distributions"],
                 result["search_procedure"],
+                question,
             )
             sources = [
                 f"Gold · feature_importance / {sensor}",

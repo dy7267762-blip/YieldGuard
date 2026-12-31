@@ -84,7 +84,13 @@ def audit(db, id, user, action, note=""):
 @router.post("/investigations", status_code=201)
 def create(data: NewCase, db: DB, user: Engineer) -> Investigation:
     evidence = db.execute(
-        "SELECT * FROM feature_rankings WHERE sensor=%s", (data.sensor,)
+        """SELECT f.*,
+            (SELECT json_agg(t ORDER BY t.rank) FROM
+               (SELECT rank,sensor,score FROM feature_rankings ORDER BY rank LIMIT 3) t) AS leaders,
+            (SELECT json_build_object('first',min(day),'last',max(day),
+                         'lots',sum(total),'failed',sum(total-passed)) FROM daily_yield) AS scope
+           FROM feature_rankings f WHERE f.sensor=%s""",
+        (data.sensor,),
     ).fetchone()
     if not evidence:
         raise HTTPException(422, "Choose a ranked sensor")
