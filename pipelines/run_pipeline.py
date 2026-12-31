@@ -66,7 +66,8 @@ def publish(tables, checks):
         db.execute("DELETE FROM feature_rankings")
         for name, df in tables.items():
             db.execute(f"DELETE FROM {name}")
-            with db.cursor().copy(f"COPY {name} FROM STDIN") as copy:
+            columns = ", ".join(df.columns)
+            with db.cursor().copy(f"COPY {name} ({columns}) FROM STDIN") as copy:
                 for row in df.itertuples(index=False, name=None):
                     copy.write_row(row)
 
