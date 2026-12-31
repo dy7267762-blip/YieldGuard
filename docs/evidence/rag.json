@@ -1,0 +1,229 @@
+{
+  "hit_rate": 1.0,
+  "correctness": 1.0,
+  "declined": 3,
+  "results": [
+    {
+      "question": "Who leads the 8D team in D1?",
+      "expected": "D1",
+      "key": "process engineer",
+      "retrieved": [
+        "8D · D1 Team"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "A process engineer leads the 8D team and coordinates the investigation. Include quality and equipment specialists. Record the owner, responsibilities and decision authority.",
+      "sources": [
+        "8D · D1 Team"
+      ]
+    },
+    {
+      "question": "What must the D2 problem description include?",
+      "expected": "D2",
+      "key": "lot count",
+      "retrieved": [
+        "8D · D2 Problem description"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Define the affected product, time window, lot count and observed failure rate. Compare the actual yield against an agreed baseline. Identify missing context explicitly.",
+      "sources": [
+        "8D · D2 Problem description"
+      ]
+    },
+    {
+      "question": "What belongs in D3 containment?",
+      "expected": "D3",
+      "key": "isolate",
+      "retrieved": [
+        "8D · D3 Containment"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Identify and isolate suspect lots, suspend their release for quality review and screen related material. Document the owner, scope and effectiveness of temporary containment before lifting the hold.",
+      "sources": [
+        "8D · D3 Containment"
+      ]
+    },
+    {
+      "question": "How should we investigate root cause in D4?",
+      "expected": "D4",
+      "key": "hypothesis",
+      "retrieved": [
+        "8D · D4 Root cause"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Treat a ranked signal as a hypothesis. Confirm measurement integrity, compare affected and unaffected lots and test the proposed mechanism under controlled conditions. Identify why the control missed the failure.",
+      "sources": [
+        "8D · D4 Root cause"
+      ]
+    },
+    {
+      "question": "How do we select a corrective action in D5?",
+      "expected": "D5",
+      "key": "controlled trial",
+      "retrieved": [
+        "8D · D5 Corrective action selection"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Choose an action linked to a verified cause. Evaluate risk and feasibility, agree on acceptance criteria and plan a controlled trial before rollout.",
+      "sources": [
+        "8D · D5 Corrective action selection"
+      ]
+    },
+    {
+      "question": "How to verify corrective action?",
+      "expected": "D6",
+      "key": "post-trial",
+      "retrieved": [
+        "8D · D6 Verify corrective action",
+        "8D · D5 Corrective action selection",
+        "8D · D7 Prevent recurrence"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Verify corrective action by comparing post-trial yield and defect counts against the baseline over an agreed observation window. Check for side effects and record the result before removing containment.",
+      "sources": [
+        "8D · D6 Verify corrective action"
+      ]
+    },
+    {
+      "question": "How does D7 prevent recurrence?",
+      "expected": "D7",
+      "key": "control plan",
+      "retrieved": [
+        "8D · D7 Prevent recurrence"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Update the process FMEA and control plan, revise work instructions and train affected operators. Assign an owner to check recurrence at the next review.",
+      "sources": [
+        "8D · D7 Prevent recurrence"
+      ]
+    },
+    {
+      "question": "Who approves closure in D8?",
+      "expected": "D8",
+      "key": "quality manager",
+      "retrieved": [
+        "8D · D8 Closure and recognition"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Summarize verified outcomes and lessons, acknowledge the team and obtain quality manager approval. Archive the approved report with its evidence and decision history.",
+      "sources": [
+        "8D · D8 Closure and recognition"
+      ]
+    },
+    {
+      "question": "What is a failure mode in process FMEA?",
+      "expected": "Failure modes",
+      "key": "process step",
+      "retrieved": [
+        "FMEA · Failure modes",
+        "FMEA · Risk review",
+        "8D · D7 Prevent recurrence"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "A process FMEA links each process step to a possible failure mode, its effect, potential causes and controls. A measurement drift can create a misleading signal. Check calibration records and independent reference readings before blaming the process.",
+      "sources": [
+        "FMEA · Failure modes"
+      ]
+    },
+    {
+      "question": "What do severity, occurrence and detection mean?",
+      "expected": "Risk review",
+      "key": "frequency",
+      "retrieved": [
+        "FMEA · Risk review",
+        "8D · D2 Problem description",
+        "Containment · Scope"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Severity measures the impact of a failure. Occurrence estimates its frequency. Detection evaluates how likely current controls are to miss it. Review these factors with process owners before prioritizing actions.",
+      "sources": [
+        "FMEA · Risk review"
+      ]
+    },
+    {
+      "question": "What can missing sensor readings indicate?",
+      "expected": "Missing readings",
+      "key": "logging gap",
+      "retrieved": [
+        "FMEA · Missing readings",
+        "8D · D4 Root cause",
+        "FMEA · Failure modes"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Missing sensor readings can reflect a logging gap or an unavailable measurement. Check data collection and traceability. A missing reading alone cannot establish equipment failure.",
+      "sources": [
+        "FMEA · Missing readings"
+      ]
+    },
+    {
+      "question": "Which signals separate failed lots?",
+      "expected": "Gold",
+      "key": "S060",
+      "retrieved": [
+        "Gold · S060",
+        "Gold · S104",
+        "Gold · S511"
+      ],
+      "hit": true,
+      "correct": true,
+      "answer": "Top standardized differences: S060 (0.632), S104 (0.614), S511 (0.533). These are associations, not proven causes.",
+      "sources": [
+        "Gold · feature_importance / S060",
+        "Gold · feature_importance / S104",
+        "Gold · feature_importance / S511"
+      ]
+    },
+    {
+      "question": "What is the weather tomorrow?",
+      "expected": null,
+      "key": null,
+      "retrieved": [
+        "8D · D3 Containment",
+        "Containment · Release criteria",
+        "FMEA · Missing readings"
+      ],
+      "hit": null,
+      "correct": true,
+      "answer": "Not found in the available sources.",
+      "sources": []
+    },
+    {
+      "question": "Who is the chief executive?",
+      "expected": null,
+      "key": null,
+      "retrieved": [
+        "8D · D1 Team",
+        "8D · D8 Closure and recognition",
+        "8D · D7 Prevent recurrence"
+      ],
+      "hit": null,
+      "correct": true,
+      "answer": "Not found in the available sources.",
+      "sources": []
+    },
+    {
+      "question": "What is the price of gold today?",
+      "expected": null,
+      "key": null,
+      "retrieved": [
+        "8D · D2 Problem description",
+        "Containment · Scope",
+        "8D · D7 Prevent recurrence"
+      ],
+      "hit": null,
+      "correct": true,
+      "answer": "Not found in the available sources.",
+      "sources": []
+    }
+  ]
+}

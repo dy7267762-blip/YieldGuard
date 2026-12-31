@@ -10,3 +10,4 @@
 !pyproject.toml
 **/__pycache__/
 **/.env*
+!infra/database/init.sql

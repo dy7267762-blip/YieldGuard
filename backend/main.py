@@ -5,11 +5,12 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 from fastapi.responses import JSONResponse
-from backend import auth, analytics
+from backend import auth, analytics, investigations
 
 app = FastAPI(title="YieldGuard", version="1.0", lifespan=auth.startup)
 app.include_router(auth.router)
 app.include_router(analytics.router)
+app.include_router(investigations.router)
 
 
 def error(request, status, message):
